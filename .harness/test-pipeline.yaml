@@ -1,0 +1,49 @@
+pipeline:
+  name: URL Shortener Test
+  identifier: url_shortener_test
+  projectIdentifier: <+project.identifier>
+  orgIdentifier: <+org.identifier>
+  properties:
+    ci:
+      codebase:
+        connectorRef: github
+        repoName: url-shortener
+        build:
+          type: branch
+          spec:
+            branch: main
+  stages:
+    - stage:
+        name: Test
+        identifier: test
+        type: CI
+        spec:
+          cloneCodebase: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Test
+                  identifier: test
+                  spec:
+                    connectorRef: account.harnessImage
+                    image: gradle:8.14.3-jdk21
+                    shell: Sh
+                    command: ./gradlew test --no-daemon
+                    reports:
+                      type: JUnit
+                      spec:
+                        paths:
+                          - "build/test-results/test/*.xml"
+        failureStrategies:
+          - onFailure:
+              errors:
+                - AllErrors
+              action:
+                type: MarkAsFailure

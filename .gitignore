@@ -1,0 +1,15 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+*.ipr
+*.iws
+.kotlin/
+local.properties
+.DS_Store
+*.log
+.classpath
+.project
+.settings/
+bin/
