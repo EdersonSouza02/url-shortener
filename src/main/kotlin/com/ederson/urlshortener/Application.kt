@@ -113,8 +113,10 @@ private fun newInterfacePage(): String =
     <html lang="pt-BR">
     <head>
       <meta charset="utf-8">
+      <meta name="color-scheme" content="light">
       <title>Encurtador de URL</title>
       <style>
+        html, body { background: #fff; color: #111; }
         body { font-family: sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; }
         .badge { display: inline-block; background: #0b6bcb; color: white; padding: 4px 10px; border-radius: 999px; }
         form { display: flex; gap: 8px; margin: 24px 0; }
