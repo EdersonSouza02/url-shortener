@@ -1,6 +1,6 @@
 # Encurtador de URL
 
-API simples em Kotlin + Ktor que gera links curtos e redireciona para a URL original. Os dados ficam em memória, sem banco e sem integrações externas.
+API simples em Kotlin + Ktor que gera links curtos e redireciona para a URL original. Os dados ficam em memória. A homepage nova fica atrás do feature flag `nova_interface` no Harness.
 
 ## Requisitos
 
@@ -19,11 +19,14 @@ A API sobe em `http://localhost:8080`.
 
 | Método | Caminho | Descrição |
 | --- | --- | --- |
-| `GET` | `/` | Instruções de uso |
+| `GET` | `/` | Homepage antiga, ou a nova se o flag `nova_interface` estiver ligado |
 | `GET` | `/health` | Health check |
+| `GET` | `/api/feature` | Estado atual do feature flag |
 | `POST` | `/api/urls` | Cria um link curto |
 | `GET` | `/api/urls/{code}` | Consulta o link original |
 | `GET` | `/{code}` | Redireciona para a URL original |
+
+Sem a variável `HARNESS_FME_SDK_KEY`, o flag fica desligado e a homepage antiga continua no ar.
 
 Exemplo:
 

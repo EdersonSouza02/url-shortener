@@ -17,3 +17,10 @@ data class ErrorResponse(val message: String)
 
 @Serializable
 data class HealthResponse(val status: String)
+
+@Serializable
+data class FeatureResponse(
+    val flag: String,
+    val enabled: Boolean,
+    val variant: String,
+)

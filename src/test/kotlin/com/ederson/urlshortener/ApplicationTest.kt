@@ -25,6 +25,42 @@ class ApplicationTest {
     }
 
     @Test
+    fun `homepage antiga aparece com flag desligada`() = testApplication {
+        application { module(UrlShortener(), StaticFeatureFlags(false)) }
+
+        val response = client.get("/")
+        val body = response.bodyAsText()
+
+        assertEquals(HttpStatusCode.OK, response.status)
+        assertTrue(body.contains("Encurtador de URL"))
+        assertTrue(body.contains("POST /api/urls"))
+    }
+
+    @Test
+    fun `homepage nova aparece com flag ligada`() = testApplication {
+        application { module(UrlShortener(), StaticFeatureFlags(true)) }
+
+        val response = client.get("/")
+        val body = response.bodyAsText()
+
+        assertEquals(HttpStatusCode.OK, response.status)
+        assertTrue(body.contains("Nova interface ligada"))
+        assertTrue(body.contains("nova_interface"))
+    }
+
+    @Test
+    fun `endpoint de feature mostra o estado do flag`() = testApplication {
+        application { module(UrlShortener(), StaticFeatureFlags(true)) }
+
+        val response = client.get("/api/feature")
+        val body = response.bodyAsText()
+
+        assertEquals(HttpStatusCode.OK, response.status)
+        assertTrue(body.contains("\"enabled\":true") || body.contains("\"enabled\": true"))
+        assertTrue(body.contains("nova"))
+    }
+
+    @Test
     fun `cria link curto e redireciona`() = testApplication {
         application { module(UrlShortener()) }
 
