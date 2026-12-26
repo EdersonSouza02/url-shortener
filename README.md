@@ -57,3 +57,5 @@ Os arquivos em `.harness/` descrevem duas pipelines simples:
 
 - `build-pipeline.yaml`: clona o repositório e gera o JAR
 - `test-pipeline.yaml`: clona o repositório e executa os testes
+
+Cada push na `main` dispara as duas pipelines no Harness.
